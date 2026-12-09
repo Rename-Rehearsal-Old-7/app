@@ -1,0 +1,29 @@
+name: t-oidc
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  oidc:
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: us-east-1
+      ROLES: ${{ vars.REHEARSAL_ROLE_ARNS }}
+    steps:
+      - name: Decode claims and try each role
+        run: |
+          TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          echo "::add-mask::$TOKEN"
+          P=$(echo "$TOKEN" | cut -d. -f2 | tr '_-' '/+'); while [ $(( ${#P} % 4 )) -ne 0 ]; do P="$P="; done
+          echo "$P" | base64 -d | jq '{sub,aud,repository,repository_owner,repository_owner_id,repository_id,job_workflow_ref}' | tee claims.json
+          : > roles.txt
+          for ARN in $ROLES; do
+            if aws sts assume-role-with-web-identity --role-arn "$ARN" --role-session-name rehearsal --web-identity-token "$TOKEN" --duration-seconds 900 >/dev/null 2>err.txt; then R=ALLOWED; else R="DENIED $(tr '\n' ' ' < err.txt | head -c 160)"; fi
+            echo "${ARN##*/} -> $R" | tee -a roles.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: |
+            claims.json
+            roles.txt

@@ -1,0 +1,7 @@
+name: t-action
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Rename-Rehearsal-Old-7/shared@v1

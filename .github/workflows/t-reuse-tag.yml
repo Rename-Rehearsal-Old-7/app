@@ -1,0 +1,5 @@
+name: t-reuse-tag
+on: workflow_dispatch
+jobs:
+  call:
+    uses: Rename-Rehearsal-Old-7/shared/.github/workflows/hello.yml@v1

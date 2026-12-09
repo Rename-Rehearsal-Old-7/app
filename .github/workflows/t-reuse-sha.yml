@@ -1,0 +1,5 @@
+name: t-reuse-sha
+on: workflow_dispatch
+jobs:
+  call:
+    uses: Rename-Rehearsal-Old-7/shared/.github/workflows/hello.yml@9b59332194bee567e2c3286ee3bda44f11c98903
