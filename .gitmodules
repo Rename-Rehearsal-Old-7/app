@@ -1,0 +1,6 @@
+[submodule "shared-https"]
+	path = shared-https
+	url = https://github.com/Rename-Rehearsal-Old-7/shared.git
+[submodule "shared-ssh"]
+	path = shared-ssh
+	url = git@github.com:Rename-Rehearsal-Old-7/shared.git
