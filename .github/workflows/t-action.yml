@@ -4,4 +4,4 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - uses: Rename-Rehearsal-Old-7/shared@v1
+      - uses: rename-rehearsal-new-7/shared@v1
