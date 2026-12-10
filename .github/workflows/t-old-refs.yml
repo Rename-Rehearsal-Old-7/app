@@ -1,0 +1,14 @@
+name: t-old-refs
+on: [push, workflow_dispatch]
+jobs:
+  old-name-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Rename-Rehearsal-Old-7/shared@v1
+  old-name-checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Rename-Rehearsal-Old-7/shared
+      - run: ls -la && cat action.yml
